@@ -1,0 +1,6 @@
+# Normaliza saltos de línea, excepto en archivos que lo necesitan así
+* text=auto
+*.sh text eol=lf
+# iniciar.vbs va en UTF-16 para que Windows muestre bien los acentos
+*.vbs -text diff
+*.woff2 binary

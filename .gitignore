@@ -1,0 +1,15 @@
+# Tus datos personales: nunca se suben al repositorio
+datos/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de impresión y respaldos sueltos
+*.gcode
+*.bgcode
+*.3mf
+Respaldo*.json
+Respaldo*.zip
+
+node_modules/

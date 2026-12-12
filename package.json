@@ -1,0 +1,15 @@
+{
+  "name": "cuentaalcien",
+  "version": "0.0.0",
+  "description": "CuentaAlCien: gramos, horas e insumos cuadrados al centavo. Calculadora local para cotizar impresiones 3D sin perder dinero.",
+  "author": "Alexis León (https://github.com/troyeta05)",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node servidor.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["impresion 3d", "3d printing", "cotizacion", "costos", "creality", "calculadora"]
+}

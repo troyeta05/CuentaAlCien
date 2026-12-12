@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CuentaAlCien</title>
+<meta name="description" content="CuentaAlCien: gramos, horas e insumos cuadrados al centavo. Calculadora de código abierto para cotizar impresiones 3D.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/tema.js"></script>
+</head>
+<body>
+
+<header class="top band">
+  <div class="brand"><svg class="logo" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--ink)" d="M8 2h16a2.5 2.5 0 0 1 2.5 2.5V12a2.6 2.6 0 0 0 0 5.2v10.3A2.5 2.5 0 0 1 24 30H8a2.5 2.5 0 0 1-2.5-2.5V17.2a2.6 2.6 0 0 0 0-5.2V4.5A2.5 2.5 0 0 1 8 2z"/><rect x="9" y="5.6" width="9" height="1.8" rx=".9" fill="var(--panel)"/><rect x="9" y="8.9" width="14" height="1.8" rx=".9" fill="var(--panel)" opacity=".55"/><path d="M9.5 14.6h13" stroke="var(--panel)" stroke-width="1" stroke-dasharray="1.4 1.4" opacity=".45"/><rect x="12.5" y="18.2" width="7" height="2.4" rx=".6" fill="var(--acc)"/><rect x="10.8" y="21.4" width="10.4" height="2.4" rx=".6" fill="var(--acc)"/><rect x="9" y="24.6" width="14" height="2.4" rx=".6" fill="var(--acc)"/></svg><span class="bn">CuentaAlCien<small>Gramos, horas e insumos cuadrados al centavo</small></span></div>
+  <span class="sp"></span>
+  <button id="themeBtn" class="ghost" type="button" aria-label="Cambiar entre modo claro y oscuro"></button>
+  <a class="btn chip" href="#perfil" id="who"></a>
+</header>
+<nav class="tabs band" id="tabs">
+  <a href="#calcular">Calcular</a><a href="#impresoras">Impresoras</a><a href="#filamentos">Filamentos</a><a href="#equipo">Equipo</a><a href="#insumos">Insumos</a><a href="#historial">Historial</a><a href="#perfil">Perfil</a>
+</nav>
+<div class="band alerts wrap" id="alerts"></div>
+
+<main class="band"><div class="wrap">
+
+<section class="view" id="v-calcular">
+  <div class="calc">
+    <div class="col" id="cform"></div>
+    <aside class="pn res" id="cres" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="view" id="v-impresoras"><div class="hd"><div><h1>Impresoras</h1><p class="mute small">Desgaste y refacciones son un % de lo que pagaste, cobrado por cada 100 h de impresión. Las horas avisan cuándo toca mantenimiento preventivo.</p></div><button class="pri" data-add="printers" type="button">Agregar impresora</button></div><div class="list" id="l-printers"></div></section>
+<section class="view" id="v-filamentos"><div class="hd"><div><h1>Filamentos</h1><p class="mute small">El costo por gramo es el precio entre el peso neto del carrete. Para filamento reciclado, pon lo que te cuesta producir el kilo.</p></div><button class="pri" data-add="filaments" type="button">Agregar filamento</button></div><div class="list" id="l-filaments"></div></section>
+<section class="view" id="v-equipo">
+  <div class="hd"><div><h1>Equipo de impresión</h1><p class="mute small">Lo que sumas o quitas en cada cálculo según lo que usaste: secadora, sistema multimaterial, unidora.</p></div><button class="pri" data-add="equse" type="button">Agregar equipo</button></div>
+  <p class="tpl-t">Agregar rápido</p><div class="tpl" id="tpl-use"></div><div class="list" id="l-equse"></div>
+  <div class="sec hd"><div><h2>Herramientas y equipo amortizado</h2><p class="mute small">Trituradora, máquina de reciclaje, kits de mantenimiento, minitaladro, lijas. Se cobran como % de su precio por cada 100 h de impresión; tú eliges cuáles se incluyen.</p></div><button class="pri" data-add="eqam" type="button">Agregar herramienta</button></div>
+  <p class="tpl-t">Agregar rápido</p><div class="tpl" id="tpl-am"></div><div class="list" id="l-eqam"></div>
+</section>
+<section class="view" id="v-insumos">
+  <div class="hd"><div><h1>Insumos</h1><p class="mute small">Inventario de lo que gastas. Los de cada impresión se descuentan al marcarla como impresa; los de mantenimiento, al registrar un mantenimiento.</p></div><button class="pri" data-add="consumables" type="button">Agregar insumo</button></div>
+  <h2 class="sec mt14">Por impresión</h2><div class="list" id="l-insP"></div>
+  <h2 class="sec">Para mantenimiento preventivo</h2><div class="list" id="l-insM"></div>
+</section>
+<section class="view" id="v-historial"><div class="hd"><div><h1>Historial</h1><p class="mute small">Tus cotizaciones con su ticket. Márcalas como impresas para sumar horas a la impresora y descontar insumos. Los archivos .gcode y .3mf se guardan en este navegador.</p></div></div><div class="list" id="hist"></div></section>
+<section class="view" id="v-perfil"><div class="hd"><div><h1>Perfil</h1><p class="mute small">Cada perfil tiene sus propias impresoras, filamentos, equipo, insumos e historial.</p></div><button type="button" id="newProf">Nuevo perfil</button></div><div class="profs" id="profs"></div><div class="perf" id="pedit"></div></section>
+
+<footer class="band pie"><b>CuentaAlCien</b> · versión 0.0.0 · proyecto de código abierto (licencia MIT), enfocado por ahora en impresoras Creality. Funciona sin internet y tus datos se quedan en tu computadora.</footer>
+</div></main>
+<div class="mbar" id="mbar"></div>
+
+<div class="ov" id="ov"><form class="box" id="mbox"></form></div>
+<div class="ov gate" id="gate"></div>
+<div class="toast" id="toast"></div>
+<div id="tipbox" role="tooltip"></div>
+
+<script src="js/validacion.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
